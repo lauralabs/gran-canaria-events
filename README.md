@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gran Plan — Gran Canaria Events
+
+A full-stack web application designed to help users discover free and affordable activities in Gran Canaria and find registration opportunities before deadlines are missed.
+
+## Project Status
+
+**Under development — MVP v0.1**
+
+## Overview
+
+Local activities are published across multiple municipal websites and registration platforms, making it difficult to discover relevant events in time.
+
+Gran Plan aims to centralize this information through automated data collection, normalization and storage, providing a unified interface for discovering activities and registration opportunities.
+
+## Planned MVP Features
+
+- Automated event collection.
+- Weekly and monthly activity views.
+- Open registration listings.
+- Upcoming registration listings.
+- Event details and official links.
+- Price filtering.
+- Periodic data updates.
+- Responsive and accessible interface.
+
+The initial MVP will integrate the Santa Brígida events portal.
+
+## Technology Stack
+
+| Area            | Technology           |
+| --------------- | -------------------- |
+| Framework       | Next.js (App Router) |
+| Frontend        | React                |
+| Language        | TypeScript           |
+| Runtime         | Node.js              |
+| Database        | PostgreSQL           |
+| ORM             | Prisma               |
+| Data validation | Zod                  |
+| HTML parsing    | Cheerio              |
+| Styling         | CSS Modules          |
+| Testing         | Vitest               |
+| Automation      | GitHub Actions       |
+| Package manager | pnpm                 |
+| Code quality    | ESLint / Prettier    |
+
+The technology stack will be integrated incrementally throughout development.
+
+## Architecture
+
+The project follows a layered modular monolith architecture with two independent execution entry points:
+
+- Next.js web application.
+- Node.js data ingestion process.
+
+Both processes will share business logic, persistence components and a PostgreSQL database.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 22.
+- pnpm.
+- Git.
+
+### Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/lauralabs/gran-canaria-events.git
+cd gran-canaria-events
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open http://localhost:3000 in your browser.
 
-## Learn More
+## Available Commands
 
-To learn more about Next.js, take a look at the following resources:
+| Command             | Description                   |
+| ------------------- | ----------------------------- |
+| `pnpm dev`          | Start the development server. |
+| `pnpm build`        | Create a production build.    |
+| `pnpm start`        | Start the production server.  |
+| `pnpm lint`         | Run ESLint checks.            |
+| `pnpm typecheck`    | Run TypeScript checks.        |
+| `pnpm format`       | Format project files.         |
+| `pnpm format:check` | Check project formatting.     |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Technical Documentation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Project Requirements](docs/requirements.md)
+- [System Architecture](docs/architecture.md)
+- [Data Sources](docs/sources.md)
+- [Development Backlog](docs/backlog.md)
+- [Architecture Decision Record](docs/adr/001-architecture.md)
 
-## Deploy on Vercel
+## Data Sources
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Event information is intended to be collected from external municipal websites and registration platforms.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Original sources will be referenced, and integrations will be subject to applicable access and data reuse terms.
+
+## Language
+
+- Application interface: Spanish.
+- Source code and technical documentation: English.
