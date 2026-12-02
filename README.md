@@ -97,6 +97,7 @@ Open http://localhost:3000 in your browser.
 - [Data Sources](docs/sources.md)
 - [Development Backlog](docs/backlog.md)
 - [Architecture Decision Record](docs/adr/001-architecture.md)
+- [Data Model](docs/data-model.md)
 
 ## Data Sources
 
