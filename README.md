@@ -97,6 +97,7 @@ Open http://localhost:3000 in your browser.
 - [Data Sources](docs/sources.md)
 - [Development Backlog](docs/backlog.md)
 - [Architecture Decision Record](docs/adr/001-architecture.md)
+- [Data Model](docs/data-model.md)
 
 ## Data Sources
 
@@ -108,3 +109,34 @@ Original sources will be referenced, and integrations will be subject to applica
 
 - Application interface: Spanish.
 - Source code and technical documentation: English.
+
+## Database setup
+
+Copy `.env.example` to `.env` and configure:
+
+- `DATABASE_URL`: pooled PostgreSQL connection.
+- `DIRECT_URL`: direct PostgreSQL connection for migrations.
+
+Generate Prisma Client:
+
+```bash
+pnpm exec prisma generate
+```
+
+Apply existing migrations:
+
+```bash
+pnpm exec prisma migrate deploy
+```
+
+Initialize reference data:
+
+```bash
+pnpm exec prisma db seed
+```
+
+Verify the database connection:
+
+```bash
+pnpm exec tsx scripts/check-database.ts
+```
