@@ -1,0 +1,139 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/database/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Municipality {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  slug String @unique
+
+  originEvents   Event[] @relation("EventOrigin")
+  locationEvents Event[] @relation("EventLocation")
+}
+
+enum ExtractorType {
+  THE_EVENTS_CALENDAR
+}
+
+enum PriceType {
+  FREE
+  PAID
+  UNKNOWN
+}
+
+enum RegistrationStatus {
+  UPCOMING
+  OPEN
+  CLOSED
+  SOLD_OUT
+  NOT_REQUIRED
+  UNKNOWN
+}
+
+enum EventStatus {
+  SCHEDULED
+  CANCELLED
+  POSTPONED
+  UNKNOWN
+}
+
+enum TimePrecision {
+  DATE_TIME
+  DATE_ONLY
+  ALL_DAY
+}
+
+model Source {
+  id                   Int           @id @default(autoincrement())
+  name                 String
+  slug                 String        @unique
+  baseUrl              String
+  endpointUrl          String?
+  extractorType        ExtractorType
+  isActive             Boolean       @default(true)
+  lastSuccessfulSyncAt DateTime?     @db.Timestamptz(3)
+
+  events Event[]
+}
+
+model Event {
+  id         Int    @id @default(autoincrement())
+  sourceId   Int
+  externalId String
+  sourceUrl  String
+
+  // General information
+  title         String
+  description   String?
+  imageUrl      String?
+  organizerName String?
+  requirements  String?
+
+  // Location
+  originMunicipalityId   Int?
+  locationMunicipalityId Int?
+  venueName              String?
+  address                String?
+
+  // Pricing
+  priceType  PriceType @default(UNKNOWN)
+  priceMin   Decimal?  @db.Decimal(10, 2)
+  priceMax   Decimal?  @db.Decimal(10, 2)
+  priceNotes String?
+
+  // Registration
+  registrationRequired         Boolean?
+  registrationStatus           RegistrationStatus @default(UNKNOWN)
+  registrationOpensAt          DateTime?          @db.Timestamptz(3)
+  registrationClosesAt         DateTime?          @db.Timestamptz(3)
+  registrationOpeningPrecision TimePrecision?
+  registrationClosingPrecision TimePrecision?
+  registrationUrl              String?
+  registrationNotes            String?
+
+  // Event status
+  status     EventStatus @default(UNKNOWN)
+  isArchived Boolean     @default(false)
+
+  // Tracking
+  publishedAt     DateTime? @db.Timestamptz(3)
+  sourceUpdatedAt DateTime? @db.Timestamptz(3)
+  firstSeenAt     DateTime  @default(now()) @db.Timestamptz(3)
+  lastSeenAt      DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime  @updatedAt @db.Timestamptz(3)
+
+  // Relationships
+  source Source @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+
+  originMunicipality Municipality? @relation("EventOrigin", fields: [originMunicipalityId], references: [id], onDelete: Restrict)
+
+  locationMunicipality Municipality? @relation("EventLocation", fields: [locationMunicipalityId], references: [id], onDelete: Restrict)
+
+  sessions EventSession[]
+
+  @@unique([sourceId, externalId])
+  @@index([originMunicipalityId])
+  @@index([locationMunicipalityId])
+  @@index([registrationOpensAt])
+  @@index([registrationClosesAt])
+}
+
+model EventSession {
+  id            Int           @id @default(autoincrement())
+  eventId       Int
+  startsAt      DateTime      @db.Timestamptz(3)
+  endsAt        DateTime?     @db.Timestamptz(3)
+  timePrecision TimePrecision
+  timezone      String        @default("Atlantic/Canary")
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, startsAt])
+  @@index([startsAt])
+  @@index([endsAt])
+}

@@ -25,18 +25,18 @@
 
 **Objective:** Establish the application's persistence layer.
 
-- [ ] Analyze the initial source data.
-- [ ] Identify entities and relationships.
-- [ ] Define required and optional attributes.
-- [ ] Define registration statuses.
-- [ ] Define event session representation.
-- [ ] Document the data model.
-- [ ] Configure PostgreSQL.
-- [ ] Install and configure Prisma.
-- [ ] Define the database schema.
-- [ ] Create the initial migration.
-- [ ] Configure database access.
-- [ ] Verify database connectivity.
+- [x] Analyze the initial source data.
+- [x] Identify entities and relationships.
+- [x] Define required and optional attributes.
+- [x] Define registration statuses.
+- [x] Define event session representation.
+- [x] Document the data model.
+- [x] Configure PostgreSQL.
+- [x] Install and configure Prisma.
+- [x] Define the database schema.
+- [x] Create the initial migration.
+- [x] Configure database access.
+- [x] Verify database connectivity.
 
 ## Phase 3 — First Functional Increment
 

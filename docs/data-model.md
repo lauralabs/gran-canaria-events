@@ -67,6 +67,11 @@ erDiagram
     }
 ```
 
+Composite unique constraints:
+
+- Event: (sourceId, externalId)
+- EventSession: (eventId, startsAt)
+
 The diagram shows the main attributes. Complete field definitions
 are provided below.
 
@@ -312,3 +317,32 @@ The initial model does not include:
 
 These features may be introduced through future schema migrations
 when justified by functional requirements.
+
+## Database implementation
+
+- Database: PostgreSQL hosted on Neon.
+- ORM: Prisma 7.10.1.
+- Driver: `pg` with `@prisma/adapter-pg`.
+- Initial migration includes 17 custom SQL CHECK constraints.
+- Prisma Client is generated in `src/database/generated/`.
+- The shared database client is located in `src/database/client.ts`.
+
+### Initial data
+
+The seed script initializes:
+
+- All 21 municipalities of Gran Canaria.
+- Santa Brígida's event source.
+
+Seeding uses upsert operations to prevent duplicate records.
+
+### Integrity verification
+
+- All 17 CHECK constraints verified in PostgreSQL.
+- 12 manual integrity tests passed.
+- Composite uniqueness and foreign key behavior verified.
+- Seed idempotency verified.
+- Database migrations up to date.
+- All temporary test records rolled back.
+
+These tests are manual and representative, not exhaustive.
