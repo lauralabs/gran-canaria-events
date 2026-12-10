@@ -24,6 +24,8 @@
 ## Phase 2 — Data Model and Persistence
 
 **Objective:** Establish the application's persistence layer.
+**Status:** Completed
+**Completion date:** 2026-12-03
 
 - [x] Analyze the initial source data.
 - [x] Identify entities and relationships.

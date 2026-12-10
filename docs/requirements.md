@@ -47,13 +47,19 @@ A public web application for browsing activities, with a single initial source: 
 
 ## Business Rules
 
-- Distinguish between publication, event and registration dates.
-- Support activities with multiple sessions.
+- Distinguish between an activity's availability period and its
+  concrete attendance sessions..
+- Support activities with an availability period but without
+  identified sessions during data processing.
 - Classify an activity as free only when explicitly confirmed.
 - Do not interpret open registration as a guarantee of available places.
 - Keep unconfirmed information marked as unknown.
 - Preserve references to the original source.
 - Record the first detection and subsequent checks.
+- Do not infer continuous attendance from a multi-day availability
+  period.
+- Only publish activities when at least one valid attendance
+  session has been identified.
 
 ### Registration Statuses
 
