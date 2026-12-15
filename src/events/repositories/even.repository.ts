@@ -1,0 +1,70 @@
+import { prisma } from "../../database/client";
+import type { NormalizedEvent } from "../../ingestion/normalizers/types";
+
+export async function upsertNormalizedEvent(
+  sourceId: number,
+  normalizedEvent: NormalizedEvent,
+) {
+  return prisma.$transaction(async (transaction) => {
+    const event = await transaction.event.upsert({
+      where: {
+        sourceId_externalId: {
+          sourceId,
+          externalId: normalizedEvent.externalId,
+        },
+      },
+      update: {
+        sourceUrl: normalizedEvent.sourceUrl,
+        title: normalizedEvent.title,
+        description: normalizedEvent.description,
+        imageUrl: normalizedEvent.imageUrl,
+        organizerName: normalizedEvent.organizerName,
+        venueName: normalizedEvent.venueName,
+        address: normalizedEvent.address,
+        registrationUrl: normalizedEvent.registrationUrl,
+        publishedAt: normalizedEvent.publishedAt,
+        sourceUpdatedAt: normalizedEvent.sourceUpdatedAt,
+        availabilityStartsAt: normalizedEvent.availabilityStartsAt,
+        availabilityEndsAt: normalizedEvent.availabilityEndsAt,
+        lastSeenAt: new Date(),
+      },
+      create: {
+        sourceId,
+        externalId: normalizedEvent.externalId,
+        sourceUrl: normalizedEvent.sourceUrl,
+        title: normalizedEvent.title,
+        description: normalizedEvent.description,
+        imageUrl: normalizedEvent.imageUrl,
+        organizerName: normalizedEvent.organizerName,
+        venueName: normalizedEvent.venueName,
+        address: normalizedEvent.address,
+        registrationUrl: normalizedEvent.registrationUrl,
+        publishedAt: normalizedEvent.publishedAt,
+        sourceUpdatedAt: normalizedEvent.sourceUpdatedAt,
+        availabilityStartsAt: normalizedEvent.availabilityStartsAt,
+        availabilityEndsAt: normalizedEvent.availabilityEndsAt,
+      },
+    });
+
+    // Replace sessions only when new session data is available.
+    if (normalizedEvent.sessions.length > 0) {
+      await transaction.eventSession.deleteMany({
+        where: {
+          eventId: event.id,
+        },
+      });
+
+      await transaction.eventSession.createMany({
+        data: normalizedEvent.sessions.map((session) => ({
+          eventId: event.id,
+          startsAt: session.startsAt,
+          endsAt: session.endsAt,
+          timePrecision: session.timePrecision,
+          timezone: session.timezone,
+        })),
+      });
+    }
+
+    return event;
+  });
+}

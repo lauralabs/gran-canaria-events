@@ -64,7 +64,7 @@ Potential automation does not imply that an extractor has been implemented or th
 | HTTP method           | GET                              |
 | Pagination            | Available                        |
 | Research status       | Completed                        |
-| Implementation status | Pending                          |
+| Implementation status | In progress                      |
 
 ### API Endpoint
 
@@ -75,7 +75,7 @@ Potential automation does not imply that an extractor has been implemented or th
 - External event identifier.
 - Title and description.
 - Publication and modification dates.
-- Event start and end dates.
+- Event availability start and end dates.
 - Venue and organizer.
 - Price information.
 - Event URL.
@@ -87,6 +87,36 @@ Potential automation does not imply that an extractor has been implemented or th
 - Event dates and registration dates must be distinguished.
 - Price and registration availability may not always be explicit.
 - Ticket availability requires further validation.
+
+### Date and Session Mapping
+
+The Events Calendar API provides `utc_start_date` and
+`utc_end_date`.
+
+These fields are normalized into:
+
+- `Event.availabilityStartsAt`
+- `Event.availabilityEndsAt`
+
+They represent the source-provided availability period and
+must not automatically be interpreted as a concrete session.
+
+For single-day events, a session may be created from the source
+date range when the available information supports that
+interpretation.
+
+For multi-day events, sessions must be extracted from explicit
+schedule information, such as individual dates and times included
+in the event description.
+
+The `all_day` field determines the time precision when a session
+has been identified.
+
+All timestamps are interpreted as UTC source values and stored
+as timestamps. The local timezone used for session interpretation
+is `Atlantic/Canary`.
+
+HTML descriptions are preserved for subsequent processing.
 
 ## Shared Sources
 
@@ -124,6 +154,12 @@ A shared event and registration platform covering multiple municipalities.
 - Detection before registration opens is not guaranteed.
 - Availability and capacity information require careful interpretation.
 - Access conditions and data reuse terms require validation.
+- Source event dates may represent an availability period rather
+  than a concrete attendance session.
+- Multi-day activities may contain individual session schedules
+  embedded in their HTML descriptions.
+- Session extraction from descriptions requires additional
+  HTML parsing and validation.
 
 ## Extractor Families
 

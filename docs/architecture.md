@@ -33,17 +33,17 @@ A layered modular monolith with a single repository, a centralized database and 
 
 ## Layers and Components
 
-| Component       | Responsibility                                                  |
-| --------------- | --------------------------------------------------------------- |
-| Presentation    | React interfaces and components.                                |
-| Web entry point | Server Components, Route Handlers and Server Actions as needed. |
-| Services        | Business logic.                                                 |
-| Repositories    | Data access and persistence.                                    |
-| Extractors      | External data retrieval.                                        |
-| Normalizers     | Transformation into a common data model.                        |
-| Validators      | Data validation.                                                |
-| Pipeline        | Coordination of the data collection process.                    |
-| Scheduler       | Periodic pipeline execution.                                    |
+| Component       | Responsibility                                                                                                       |
+| --------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Presentation    | React interfaces and components.                                                                                     |
+| Web entry point | Server Components, Route Handlers and Server Actions as needed.                                                      |
+| Services        | Business logic.                                                                                                      |
+| Repositories    | Data access and persistence.                                                                                         |
+| Extractors      | External data retrieval.                                                                                             |
+| Normalizers     | Transformation into a common data model, distinguishing event availability periods from concrete attendance sessions |
+| Validators      | Data validation.                                                                                                     |
+| Pipeline        | Coordination of the data collection process.                                                                         |
+| Scheduler       | Periodic pipeline execution.                                                                                         |
 
 ## Data Ingestion Flow
 

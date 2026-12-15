@@ -107,6 +107,10 @@ model Event {
   lastSeenAt      DateTime  @default(now()) @db.Timestamptz(3)
   updatedAt       DateTime  @updatedAt @db.Timestamptz(3)
 
+  // Availability period
+  availabilityStartsAt DateTime? @db.Timestamptz(3)
+  availabilityEndsAt   DateTime? @db.Timestamptz(3)
+
   // Relationships
   source Source @relation(fields: [sourceId], references: [id], onDelete: Restrict)
 
@@ -121,6 +125,8 @@ model Event {
   @@index([locationMunicipalityId])
   @@index([registrationOpensAt])
   @@index([registrationClosesAt])
+  @@index([availabilityStartsAt])
+  @@index([availabilityEndsAt])
 }
 
 model EventSession {

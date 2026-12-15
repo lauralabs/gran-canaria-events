@@ -22,7 +22,7 @@ erDiagram
     SOURCE ||--o{ EVENT : provides
     MUNICIPALITY o|--o{ EVENT : originates
     MUNICIPALITY o|--o{ EVENT : hosts
-    EVENT ||--|{ EVENT_SESSION : contains
+    EVENT ||--o{ EVENT_SESSION : contains
 
     MUNICIPALITY {
         int id PK
@@ -55,6 +55,8 @@ erDiagram
         boolean isArchived
         datetime firstSeenAt
         datetime lastSeenAt
+        datetime availabilityStartsAt
+        datetime availabilityEndsAt
     }
 
     EVENT_SESSION {
@@ -185,10 +187,31 @@ using registration dates and explicit availability information.
 
 firstSeenAt is preserved during subsequent ingestion runs.
 
+#### Availability Period
+
+| Field                | Type     | Required | Constraints |
+| -------------------- | -------- | -------- | ----------- |
+| availabilityStartsAt | DateTime | No       |             |
+| availabilityEndsAt   | DateTime | No       |             |
+
+These fields represent the period during which an activity is
+available or takes place according to the source information.
+
+They do not necessarily represent a concrete attendance session.
+A multi-day activity may have an availability period without
+having any identified sessions.
+
+The end date must not precede the start date when both values
+are available.
+
 ### 3.4 EventSession
 
-Represents a scheduled occurrence or continuous time interval
-of an activity.
+Represents a concrete scheduled occurrence or attendance
+interval of an activity.
+
+An event may contain zero or multiple sessions. Sessions must
+represent identifiable attendance times and must not be inferred
+from an availability period alone.
 
 | Field         | Type          | Required | Constraints / Default |
 | ------------- | ------------- | -------- | --------------------- |
@@ -201,6 +224,9 @@ of an activity.
 
 An event must have at least one valid session before being published
 in the application.
+
+An event may be stored in the database without identified sessions
+while its schedule information is being processed.
 
 The combination of eventId and startsAt must be unique.
 
@@ -237,6 +263,9 @@ Registration dates only support DATE_TIME and DATE_ONLY precision.
 - Registration precision must be consistent with its associated date.
 - Unknown values must not be replaced with invented information.
 - Registration requirements and status must remain consistent.
+- Availability end must not precede availability start.
+- Event availability periods must not be treated as concrete
+  attendance sessions.
 
 Application-level validation is performed using Zod.
 
@@ -260,6 +289,8 @@ PostgreSQL constraints and SQL migrations.
 | Event        | locationMunicipalityId |
 | Event        | registrationOpensAt    |
 | Event        | registrationClosesAt   |
+| Event        | availabilityStartsAt   |
+| Event        | availabilityEndsAt     |
 | EventSession | startsAt               |
 | EventSession | endsAt                 |
 
@@ -283,6 +314,8 @@ by actual query patterns and performance measurements.
 - Preserve previously valid data when extraction fails.
 - Update lastSuccessfulSyncAt after a successful source ingestion.
 - Do not automatically delete or cancel missing events.
+- Do not remove previously stored sessions when new session
+  information is incomplete or has not been successfully extracted.
 
 ### Temporal Data
 
@@ -294,6 +327,11 @@ by actual query patterns and performance measurements.
 - Interpret date-only registration boundaries at calendar-day
   precision without claiming an exact opening or closing time.
 - Use session intervals to determine calendar visibility.
+- Event availability periods and attendance sessions must be
+  stored and interpreted separately.
+- Availability periods do not imply continuous attendance.
+- Sessions must only be created from identifiable schedule
+  information.
 
 ### Registration
 
