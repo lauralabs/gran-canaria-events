@@ -68,3 +68,38 @@ export async function upsertNormalizedEvent(
     return event;
   });
 }
+
+export async function findUpcomingEvents(fromDate: Date) {
+  return prisma.event.findMany({
+    where: {
+      isArchived: false,
+      status: {
+        not: "CANCELLED",
+      },
+      sessions: {
+        some: {
+          OR: [
+            { endsAt: { gte: fromDate } },
+            { endsAt: null, startsAt: { gte: fromDate } },
+          ],
+        },
+      },
+    },
+    include: {
+      sessions: {
+        where: {
+          OR: [
+            { endsAt: { gte: fromDate } },
+            { endsAt: null, startsAt: { gte: fromDate } },
+          ],
+        },
+        orderBy: {
+          startsAt: "asc",
+        },
+      },
+    },
+    orderBy: {
+      availabilityStartsAt: "asc",
+    },
+  });
+}
