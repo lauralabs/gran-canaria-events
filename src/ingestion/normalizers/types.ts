@@ -3,6 +3,13 @@ export interface NormalizedEvent {
   sourceUrl: string;
   title: string;
   description: string | null;
+  imageUrl: string | null;
+  organizerName: string | null;
+  venueName: string | null;
+  address: string | null;
+  registrationUrl: string | null;
+  publishedAt: Date | null;
+  sourceUpdatedAt: Date | null;
   availabilityStartsAt: Date | null;
   availabilityEndsAt: Date | null;
   sessions: NormalizedEventSession[];

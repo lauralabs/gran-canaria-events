@@ -44,14 +44,14 @@
 
 **Objective:** Collect, store and display real activities from Santa Brígida.
 
-- [ ] Define the common extractor contract.
-- [ ] Implement The Events Calendar extractor.
-- [ ] Implement source-specific validation.
-- [ ] Implement data normalization.
-- [ ] Implement common model validation with Zod.
-- [ ] Implement event repositories.
-- [ ] Implement event services.
-- [ ] Implement the ingestion pipeline.
+- [x] Define the common extractor contract.
+- [x] Implement The Events Calendar extractor.
+- [x] Implement source-specific validation.
+- [x] Implement data normalization.
+- [x] Implement common model validation with Zod.
+- [x] Implement event repositories.
+- [x] Implement event services.
+- [x] Implement the ingestion pipeline.
 - [ ] Implement duplicate prevention and record updates.
 - [ ] Implement execution logging and error handling.
 - [ ] Create the independent ingestion script.

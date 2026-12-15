@@ -1,8 +1,5 @@
 import type { Extractor } from "../extractor";
-import type {
-  TheEventsCalendarEvent,
-  TheEventsCalendarResponse,
-} from "./types";
+import type { TheEventsCalendarEvent } from "./types";
 import { theEventsCalendarResponseSchema } from "./schemas";
 
 export class TheEventsCalendarExtractor implements Extractor<TheEventsCalendarEvent> {
