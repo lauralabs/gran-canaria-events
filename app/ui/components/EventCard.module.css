@@ -1,0 +1,46 @@
+.card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.content {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.content h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.meta {
+  font-size: 0.9rem;
+  color: #475569;
+  margin: 0;
+}
+
+.link {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #0f766e;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

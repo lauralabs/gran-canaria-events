@@ -52,12 +52,12 @@
 - [x] Implement event repositories.
 - [x] Implement event services.
 - [x] Implement the ingestion pipeline.
-- [ ] Implement duplicate prevention and record updates.
+- [x] Implement duplicate prevention and record updates.
 - [ ] Implement execution logging and error handling.
-- [ ] Create the independent ingestion script.
+- [x] Create the independent ingestion script.
 - [ ] Configure Vitest.
 - [ ] Test critical ingestion processes.
-- [ ] Display the first real activities.
+- [x] Display the first real activities.
 
 ## Phase 4 — MVP Completion
 
