@@ -44,3 +44,10 @@
 .link:hover {
   text-decoration: underline;
 }
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+}
+.titleLink:hover {
+  text-decoration: underline;
+}

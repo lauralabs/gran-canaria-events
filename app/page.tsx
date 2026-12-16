@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { EventList } from "./ui/components/EvenList";
+import { EventList } from "./ui/event-list/EvenList";
 import styles from "./page.module.css";
 
 export default function Home() {
