@@ -1,8 +1,10 @@
+import Link from "next/dist/client/link";
 import { formatSessionDate } from "../formatters/event-date";
 import styles from "./EventCard.module.css";
 
 interface EventCardProps {
   title: string;
+  id: number;
   imageUrl: string | null;
   venueName: string | null;
   address: string | null;
@@ -21,6 +23,7 @@ export function EventCard({
   address,
   sourceUrl,
   nextSession,
+  id,
 }: EventCardProps) {
   const location = [venueName, address].filter(Boolean).join(" — ");
 
@@ -36,7 +39,11 @@ export function EventCard({
         />
       )}
       <div className={styles.content}>
-        <h2>{title}</h2>
+        <h2>
+          <Link href={`/events/${id}`} className={styles.titleLink}>
+            {title}
+          </Link>
+        </h2>
         {nextSession && (
           <p className={styles.meta}>
             {formatSessionDate(

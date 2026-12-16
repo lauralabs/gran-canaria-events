@@ -17,6 +17,7 @@ export async function EventList() {
         <li key={event.id}>
           <EventCard
             title={event.title}
+            id={event.id}
             imageUrl={event.imageUrl}
             venueName={event.venueName}
             address={event.address}

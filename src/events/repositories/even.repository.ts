@@ -103,3 +103,18 @@ export async function findUpcomingEvents(fromDate: Date) {
     },
   });
 }
+export async function findEventById(id: number) {
+  return prisma.event.findUnique({
+    where: { id },
+    include: {
+      source: true,
+      originMunicipality: true,
+      locationMunicipality: true,
+      sessions: {
+        orderBy: {
+          startsAt: "asc",
+        },
+      },
+    },
+  });
+}
