@@ -118,3 +118,41 @@ export async function findEventById(id: number) {
     },
   });
 }
+
+export async function findEventsInRange(
+  rangeStart: Date,
+  rangeEnd: Date,
+  fromDate: Date,
+) {
+  const effectiveStart = fromDate > rangeStart ? fromDate : rangeStart;
+
+  return prisma.event.findMany({
+    where: {
+      isArchived: false,
+      status: {
+        not: "CANCELLED",
+      },
+      sessions: {
+        some: {
+          startsAt: {
+            gte: effectiveStart,
+            lt: rangeEnd,
+          },
+        },
+      },
+    },
+    include: {
+      sessions: {
+        where: {
+          startsAt: {
+            gte: effectiveStart,
+            lt: rangeEnd,
+          },
+        },
+        orderBy: {
+          startsAt: "asc",
+        },
+      },
+    },
+  });
+}
