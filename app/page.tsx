@@ -2,7 +2,11 @@ import { Suspense } from "react";
 import { EventList } from "./ui/event-list/EvenList";
 import styles from "./page.module.css";
 
-export default function Home() {
+interface HomePageProps {
+  searchParams: Promise<{ view?: string; date?: string }>;
+}
+
+export default function Home({ searchParams }: HomePageProps) {
   return (
     <main className={styles.main}>
       <header className={styles.header}>
@@ -11,7 +15,7 @@ export default function Home() {
       </header>
 
       <Suspense fallback={<p>Cargando actividades...</p>}>
-        <EventList />
+        <EventList searchParams={searchParams} />
       </Suspense>
     </main>
   );

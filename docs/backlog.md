@@ -63,14 +63,14 @@
 
 **Objective:** Deliver a functional public application.
 
-- [ ] Implement weekly activity views.
-- [ ] Implement monthly activity views.
-- [ ] Implement date navigation.
+- [x] Implement weekly activity views.
+- [x] Implement monthly activity views.
+- [x] Implement date navigation.
 - [ ] Implement open registration views.
 - [ ] Implement upcoming registration views.
-- [ ] Implement event detail pages.
+- [x] Implement event detail pages.
 - [ ] Implement price filtering.
-- [ ] Display official and registration links.
+- [x] Display official and registration links.
 - [ ] Display the last successful update.
 - [ ] Configure automated ingestion.
 - [ ] Configure continuous integration.
