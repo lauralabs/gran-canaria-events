@@ -3,7 +3,12 @@ import { EventList } from "./ui/event-list/EvenList";
 import styles from "./page.module.css";
 
 interface HomePageProps {
-  searchParams: Promise<{ view?: string; date?: string }>;
+  searchParams: Promise<{
+    view?: string;
+    date?: string;
+    price?: string;
+    registration?: string;
+  }>;
 }
 
 export default function Home({ searchParams }: HomePageProps) {

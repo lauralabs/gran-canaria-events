@@ -2,16 +2,27 @@ import { connection } from "next/server";
 import { getEventsByCalendarRange } from "../../../src/events/services/event.service";
 import { CalendarNav } from "../calendar-nav/CalendarNav";
 import { EventCard } from "./EventCard";
+import { EventFilters } from "../event-filters/EventFilters";
 import styles from "./EventList.module.css";
 
 interface EventListProps {
-  searchParams: Promise<{ view?: string; date?: string }>;
+  searchParams: Promise<{
+    view?: string;
+    date?: string;
+    price?: string;
+    registration?: string;
+  }>;
 }
 
 export async function EventList({ searchParams }: EventListProps) {
   await connection();
-  const { view, date } = await searchParams;
-  const { range, events } = await getEventsByCalendarRange(view, date);
+  const { view, date, price, registration } = await searchParams;
+  const { range, filters, events } = await getEventsByCalendarRange(
+    view,
+    date,
+    price,
+    registration,
+  );
 
   if (events.length === 0) {
     return <p>No hay actividades disponibles próximamente.</p>;
@@ -19,7 +30,8 @@ export async function EventList({ searchParams }: EventListProps) {
 
   return (
     <section>
-      <CalendarNav range={range} />
+      <CalendarNav range={range} filters={filters} />
+      <EventFilters range={range} filters={filters} />
 
       {events.length === 0 ? (
         <p>No hay actividades disponibles para este periodo.</p>
