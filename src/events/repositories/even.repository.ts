@@ -119,10 +119,16 @@ export async function findEventById(id: number) {
   });
 }
 
+export interface EventFilterOptions {
+  priceType?: "FREE" | "PAID";
+  registrationStatus?: "OPEN" | "NOT_REQUIRED";
+}
+
 export async function findEventsInRange(
   rangeStart: Date,
   rangeEnd: Date,
   fromDate: Date,
+  filters: EventFilterOptions = {},
 ) {
   const effectiveStart = fromDate > rangeStart ? fromDate : rangeStart;
 
@@ -132,6 +138,10 @@ export async function findEventsInRange(
       status: {
         not: "CANCELLED",
       },
+      ...(filters.priceType ? { priceType: filters.priceType } : {}),
+      ...(filters.registrationStatus
+        ? { registrationStatus: filters.registrationStatus }
+        : {}),
       sessions: {
         some: {
           startsAt: {

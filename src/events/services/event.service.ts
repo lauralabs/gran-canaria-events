@@ -1,10 +1,28 @@
 import {
+  type EventFilterOptions,
   findUpcomingEvents,
   findEventById,
   findEventsInRange,
 } from "../repositories/even.repository";
 
 import { resolveCalendarRange } from "../date-range";
+
+export function parseEventFilters(
+  rawPrice?: string,
+  rawRegistration?: string,
+): EventFilterOptions {
+  const filters: EventFilterOptions = {};
+
+  if (rawPrice === "FREE" || rawPrice === "PAID") {
+    filters.priceType = rawPrice;
+  }
+
+  if (rawRegistration === "OPEN" || rawRegistration === "NOT_REQUIRED") {
+    filters.registrationStatus = rawRegistration;
+  }
+
+  return filters;
+}
 
 export async function getUpcomingEvents() {
   const now = new Date();
@@ -24,10 +42,19 @@ export async function getEventById(id: number) {
 export async function getEventsByCalendarRange(
   rawView?: string,
   rawDate?: string,
+  rawPrice?: string,
+  RawRegistration?: string,
 ) {
   const now = new Date();
   const range = resolveCalendarRange(rawView, rawDate, now);
-  const events = await findEventsInRange(range.rangeStart, range.rangeEnd, now);
+  const filters = parseEventFilters(rawPrice, RawRegistration);
+
+  const events = await findEventsInRange(
+    range.rangeStart,
+    range.rangeEnd,
+    now,
+    filters,
+  );
 
   const sortedEvents = [...events].sort((a, b) => {
     const aTime = a.sessions[0]?.startsAt.getTime() ?? Number.MAX_SAFE_INTEGER;
@@ -37,6 +64,7 @@ export async function getEventsByCalendarRange(
 
   return {
     range,
+    filters,
     events: sortedEvents,
   };
 }
