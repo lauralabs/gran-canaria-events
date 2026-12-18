@@ -47,6 +47,8 @@ export async function EventList({ searchParams }: EventListProps) {
                 address={event.address}
                 sourceUrl={event.sourceUrl}
                 nextSession={event.sessions[0]}
+                priceType={event.priceType}
+                registrationStatus={event.registrationStatus}
               />
             </li>
           ))}

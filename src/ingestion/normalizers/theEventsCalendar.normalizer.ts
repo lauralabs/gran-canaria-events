@@ -1,5 +1,74 @@
 import type { TheEventsCalendarEvent } from "../extractors/the-events-calendar/types";
-import type { NormalizedEvent, NormalizedEventSession } from "./types";
+import type {
+  NormalizedEvent,
+  NormalizedEventSession,
+  NormalizedPriceType,
+  NormalizedRegistrationStatus,
+} from "./types";
+
+function stripHtml(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function inferPriceType(
+  description: string | null,
+): NormalizedPriceType {
+  if (!description) return "UNKNOWN";
+  const text = stripHtml(description).toLowerCase();
+
+  if (
+    /gratuit[oa]|entrada libre|acceso libre|gratis|coste cero|entrada de car[aá]cter gratuito|libre y gratuito/.test(
+      text,
+    )
+  ) {
+    return "FREE";
+  }
+  if (
+    /precio\s*:\s*\d|\d+(?:[.,]\d{1,2})?\s*€|\d+(?:[.,]\d{1,2})?\s*euros?|venta de entradas/.test(
+      text,
+    )
+  ) {
+    return "PAID";
+  }
+
+  return "UNKNOWN";
+}
+
+export function inferRegistrationStatus(
+  description: string | null,
+): NormalizedRegistrationStatus {
+  if (!description) return "UNKNOWN";
+  const text = stripHtml(description).toLowerCase();
+
+  if (
+    /pr[oó]ximamente.*inscripci[oó]n|inscripci[oó]n.*(a partir del|abre el|se abrir[aá])|apertura de inscripciones/.test(
+      text,
+    )
+  ) {
+    return "UPCOMING";
+  }
+  if (
+    /requiere inscripci[oó]n|inscripci[oó]n previa|tramitar su inscripci[oó]n|inscripci[oó]n\s*:|plazas limitadas/.test(
+      text,
+    )
+  ) {
+    return "OPEN";
+  }
+
+  if (
+    /acceso (es de car[aá]cter )?libre|entrada libre|hasta completar aforo|sin inscripci[oó]n|convocatoria abierta|invitaci[oó]n a todos los vecinos|dirigido al p[uú]blico general/.test(
+      text,
+    )
+  ) {
+    return "NOT_REQUIRED";
+  }
+
+  return "UNKNOWN";
+}
 
 function parseUtcDate(value: string): Date {
   const date = new Date(`${value.replace(" ", "T")}Z`);
@@ -92,6 +161,7 @@ export function normalizeTheEventsCalendarEvent(
     : [];
 
   const { venueName, address } = normalizeVenue(event.venue);
+  const description = event.description.trim() || null;
 
   return {
     externalId: String(event.id),
@@ -103,6 +173,8 @@ export function normalizeTheEventsCalendarEvent(
     venueName,
     address,
     registrationUrl: normalizeOptionalUrl(event.website),
+    priceType: inferPriceType(description),
+    registrationStatus: inferRegistrationStatus(description),
     publishedAt: event.date_utc ? parseUtcDate(event.date_utc) : null,
     sourceUpdatedAt: event.modified_utc
       ? parseUtcDate(event.modified_utc)

@@ -1,3 +1,7 @@
+export type NormalizedPriceType = "FREE" | "PAID" | "UNKNOWN";
+export type NormalizedRegistrationStatus =
+  "UPCOMING" | "OPEN" | "NOT_REQUIRED" | "UNKNOWN";
+
 export interface NormalizedEvent {
   externalId: string;
   sourceUrl: string;
@@ -8,6 +12,8 @@ export interface NormalizedEvent {
   venueName: string | null;
   address: string | null;
   registrationUrl: string | null;
+  priceType: NormalizedPriceType;
+  registrationStatus: NormalizedRegistrationStatus;
   publishedAt: Date | null;
   sourceUpdatedAt: Date | null;
   availabilityStartsAt: Date | null;

@@ -93,6 +93,18 @@ export function EventFilters({ range, filters }: EventFiltersProps) {
         <Link
           href={buildFilterHref(range, {
             ...filters,
+            registrationStatus: "UPCOMING",
+          })}
+          className={`${styles.chip} ${
+            filters.registrationStatus === "UPCOMING" ? styles.activeChip : ""
+          }`}
+        >
+          Próximamente
+        </Link>
+
+        <Link
+          href={buildFilterHref(range, {
+            ...filters,
             registrationStatus: "NOT_REQUIRED",
           })}
           className={`${styles.chip} ${

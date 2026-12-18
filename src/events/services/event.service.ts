@@ -20,6 +20,13 @@ export function parseEventFilters(
   if (rawRegistration === "OPEN" || rawRegistration === "NOT_REQUIRED") {
     filters.registrationStatus = rawRegistration;
   }
+  if (
+    rawRegistration === "UPCOMING" ||
+    rawRegistration === "OPEN" ||
+    rawRegistration === "NOT_REQUIRED"
+  ) {
+    filters.registrationStatus = rawRegistration;
+  }
 
   return filters;
 }
