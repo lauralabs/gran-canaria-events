@@ -4,64 +4,110 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem 1.25rem;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  margin-bottom: 1.75rem;
+  max-width: 820px;
+  margin: 0 auto 1rem;
+  padding: 0.85rem 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
 }
 
-.viewSwitcher,
-.periodControls {
-  display: flex;
+.viewSwitcher {
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.35rem;
+  padding: 0.2rem;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-pill);
+}
+
+.tabLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-navy);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tabLink:hover {
+  background-color: rgba(15, 32, 43, 0.06);
 }
 
 .periodLabel {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-.tabLink,
-.navButton {
-  display: inline-block;
-  padding: 0.45rem 0.9rem;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
-  text-decoration: none;
-  font-size: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
   font-weight: 500;
+  color: var(--color-navy);
+  text-align: center;
+  margin: 0;
 }
 
-.tabLink:hover,
+.periodControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.navButton,
+.disabledButton {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.navButton {
+  color: var(--color-navy);
+  background-color: transparent;
+}
+
 .navButton:hover {
-  background: #f1f5f9;
-}
-
-.activeTab {
-  background: #0f62fe;
-  border-color: #0f62fe;
-  color: #ffffff;
-}
-
-.activeTab:hover {
-  background: #0353e9;
+  border-color: var(--color-navy);
+  background-color: rgba(15, 32, 43, 0.04);
 }
 
 .disabledButton {
-  display: inline-block;
-  padding: 0.45rem 0.9rem;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  background: #f1f5f9;
-  color: #94a3b8;
-  font-size: 0.9rem;
-  font-weight: 500;
+  color: var(--color-text-muted);
+  opacity: 0.45;
   cursor: not-allowed;
-  user-select: none;
+}
+
+.activeTab {
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-text-on-navy);
+}
+
+.activeTab:hover {
+  background-color: var(--color-navy-soft);
+  border-color: var(--color-navy-soft);
+  color: var(--color-text-on-navy);
+}
+
+@media (max-width: 720px) {
+  .navBar {
+    border-radius: var(--radius-card);
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .periodLabel {
+    width: 100%;
+    order: -1;
+  }
 }
