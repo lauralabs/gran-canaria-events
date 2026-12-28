@@ -66,10 +66,10 @@
 - [x] Implement weekly activity views.
 - [x] Implement monthly activity views.
 - [x] Implement date navigation.
-- [ ] Implement open registration views.
-- [ ] Implement upcoming registration views.
+- [x] Implement open registration views.
+- [x] Implement upcoming registration views.
 - [x] Implement event detail pages.
-- [ ] Implement price filtering.
+- [x] Implement price filtering.
 - [x] Display official and registration links.
 - [ ] Display the last successful update.
 - [ ] Configure automated ingestion.
