@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { EventList } from "./ui/event-list/EvenList";
 import { AgendaHeader } from "./ui/agenda-header/AgendaHeader";
 import { Hero } from "./ui/hero/Hero";
-import styles from "./page.module.css";
 
 interface HomePageProps {
   searchParams: Promise<{

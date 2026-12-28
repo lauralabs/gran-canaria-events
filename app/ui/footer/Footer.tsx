@@ -32,7 +32,7 @@ export function Footer({ lastSuccessfulSyncAt }: FooterProps) {
               Última actualización: {formattedSync}
             </span>
           )}
-          <span>© {new Date().getFullYear()} Gran Plan</span>
+          <span>© 2027 Gran Plan</span>
         </div>
       </div>
     </footer>
