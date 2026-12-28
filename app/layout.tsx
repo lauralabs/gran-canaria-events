@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { Footer } from "./ui/footer/Footer";
+import { Suspense } from "react";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -30,7 +31,9 @@ export default function RootLayout({
     <html lang="es" className={`${fraunces.variable} ${dmSans.variable}`}>
       <body>
         {children}
-        <Footer />
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
       </body>
     </html>
   );

@@ -174,3 +174,16 @@ export async function findEventsInRange(
     },
   });
 }
+export async function findLatestSuccessfulSyncAt(): Promise<Date | null> {
+  const result = await prisma.source.aggregate({
+    where: {
+      isActive: true,
+      lastSuccessfulSyncAt: { not: null },
+    },
+    _max: {
+      lastSuccessfulSyncAt: true,
+    },
+  });
+
+  return result._max.lastSuccessfulSyncAt;
+}

@@ -1,16 +1,18 @@
 import Link from "next/link";
+import { connection } from "next/server";
+import { getLastSuccessfulSyncAt } from "../../../src/events/services/event.service";
 import styles from "./Footer.module.css";
 
-interface FooterProps {
-  lastSuccessfulSyncAt?: Date | string | null;
-}
+export async function Footer() {
+  await connection();
+  const lastSuccessfulSyncAt = await getLastSuccessfulSyncAt();
 
-export function Footer({ lastSuccessfulSyncAt }: FooterProps) {
   const formattedSync = lastSuccessfulSyncAt
     ? new Intl.DateTimeFormat("es-ES", {
         dateStyle: "medium",
         timeStyle: "short",
-      }).format(new Date(lastSuccessfulSyncAt))
+        timeZone: "Atlantic/Canary",
+      }).format(lastSuccessfulSyncAt)
     : null;
 
   return (
