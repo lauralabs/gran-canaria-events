@@ -3,27 +3,40 @@ import type {
   DateRangeResult,
   CalendarView,
 } from "../../../src/events/date-range";
+import type { EventFilterOptions } from "../../../src/events/repositories/even.repository";
 import styles from "./CalendarNav.module.css";
 
 interface CalendarNavProps {
   range: DateRangeResult;
+  filters: EventFilterOptions;
 }
 
-function buildCalendarHref(view: CalendarView, date?: string): string {
+function buildCalendarHref(
+  view: CalendarView,
+  date?: string,
+  filters?: EventFilterOptions,
+): string {
   const params = new URLSearchParams();
   params.set("view", view);
   if (date) {
     params.set("date", date);
   }
+  if (filters?.priceType) {
+    params.set("price", filters.priceType);
+  }
+  if (filters?.registrationStatus) {
+    params.set("registration", filters.registrationStatus);
+  }
+
   return `/?${params.toString()}`;
 }
 
-export function CalendarNav({ range }: CalendarNavProps) {
+export function CalendarNav({ range, filters }: CalendarNavProps) {
   return (
     <nav className={styles.navBar} aria-label="Navegación de calendario">
       <div className={styles.viewSwitcher}>
         <Link
-          href={buildCalendarHref("week", range.anchorDate)}
+          href={buildCalendarHref("week", range.anchorDate, filters)}
           className={`${styles.tabLink} ${
             range.view === "week" ? styles.activeTab : ""
           }`}
@@ -31,7 +44,7 @@ export function CalendarNav({ range }: CalendarNavProps) {
           Semana
         </Link>
         <Link
-          href={buildCalendarHref("month", range.anchorDate)}
+          href={buildCalendarHref("month", range.anchorDate, filters)}
           className={`${styles.tabLink} ${
             range.view === "month" ? styles.activeTab : ""
           }`}
@@ -45,7 +58,7 @@ export function CalendarNav({ range }: CalendarNavProps) {
       <div className={styles.periodControls}>
         {range.canGoPrev ? (
           <Link
-            href={buildCalendarHref(range.view, range.prevDate)}
+            href={buildCalendarHref(range.view, range.prevDate, filters)}
             className={styles.navButton}
           >
             ← Anterior
@@ -57,7 +70,7 @@ export function CalendarNav({ range }: CalendarNavProps) {
         )}
 
         <Link
-          href={buildCalendarHref("day")}
+          href={buildCalendarHref("day", undefined, filters)}
           className={`${styles.navButton} ${
             range.view === "day" && !range.canGoPrev ? styles.activeTab : ""
           }`}
@@ -66,7 +79,7 @@ export function CalendarNav({ range }: CalendarNavProps) {
         </Link>
 
         <Link
-          href={buildCalendarHref(range.view, range.nextDate)}
+          href={buildCalendarHref(range.view, range.nextDate, filters)}
           className={styles.navButton}
         >
           Siguiente →

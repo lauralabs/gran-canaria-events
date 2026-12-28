@@ -9,11 +9,14 @@ interface EventCardProps {
   venueName: string | null;
   address: string | null;
   sourceUrl: string;
+  registrationStatus:
+    "UPCOMING" | "OPEN" | "CLOSED" | "SOLD_OUT" | "NOT_REQUIRED" | "UNKNOWN";
   nextSession?: {
     startsAt: Date;
     endsAt: Date | null;
     timePrecision: "DATE_TIME" | "DATE_ONLY" | "ALL_DAY";
   };
+  priceType: "FREE" | "PAID" | "UNKNOWN";
 }
 
 export function EventCard({
@@ -24,6 +27,8 @@ export function EventCard({
   sourceUrl,
   nextSession,
   id,
+  priceType,
+  registrationStatus,
 }: EventCardProps) {
   const location = [venueName, address].filter(Boolean).join(" — ");
 
@@ -62,6 +67,19 @@ export function EventCard({
         >
           Ver en la web oficial
         </a>
+
+        <span>
+          {priceType === "FREE"
+            ? "Gratis"
+            : priceType === "PAID"
+              ? "De pago"
+              : "Precio sin confirmar"}
+        </span>
+
+        {registrationStatus === "UPCOMING" && (
+          <span>Inscripción próximamente</span>
+        )}
+        {registrationStatus === "OPEN" && <span>Inscripción abierta</span>}
       </div>
     </article>
   );

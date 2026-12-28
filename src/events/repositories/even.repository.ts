@@ -22,6 +22,8 @@ export async function upsertNormalizedEvent(
         venueName: normalizedEvent.venueName,
         address: normalizedEvent.address,
         registrationUrl: normalizedEvent.registrationUrl,
+        priceType: normalizedEvent.priceType,
+        registrationStatus: normalizedEvent.registrationStatus,
         publishedAt: normalizedEvent.publishedAt,
         sourceUpdatedAt: normalizedEvent.sourceUpdatedAt,
         availabilityStartsAt: normalizedEvent.availabilityStartsAt,
@@ -39,6 +41,8 @@ export async function upsertNormalizedEvent(
         venueName: normalizedEvent.venueName,
         address: normalizedEvent.address,
         registrationUrl: normalizedEvent.registrationUrl,
+        priceType: normalizedEvent.priceType,
+        registrationStatus: normalizedEvent.registrationStatus,
         publishedAt: normalizedEvent.publishedAt,
         sourceUpdatedAt: normalizedEvent.sourceUpdatedAt,
         availabilityStartsAt: normalizedEvent.availabilityStartsAt,
@@ -119,10 +123,16 @@ export async function findEventById(id: number) {
   });
 }
 
+export interface EventFilterOptions {
+  priceType?: "FREE" | "PAID";
+  registrationStatus?: "UPCOMING" | "OPEN" | "NOT_REQUIRED";
+}
+
 export async function findEventsInRange(
   rangeStart: Date,
   rangeEnd: Date,
   fromDate: Date,
+  filters: EventFilterOptions = {},
 ) {
   const effectiveStart = fromDate > rangeStart ? fromDate : rangeStart;
 
@@ -132,6 +142,14 @@ export async function findEventsInRange(
       status: {
         not: "CANCELLED",
       },
+      ...(filters.priceType === "FREE"
+        ? { priceType: { in: ["FREE", "UNKNOWN"] } }
+        : filters.priceType === "PAID"
+          ? { priceType: "PAID" }
+          : {}),
+      ...(filters.registrationStatus
+        ? { registrationStatus: filters.registrationStatus }
+        : {}),
       sessions: {
         some: {
           startsAt: {
