@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { EventList } from "./ui/event-list/EvenList";
-import styles from "./page.module.css";
+import { AgendaHeader } from "./ui/agenda-header/AgendaHeader";
+import { Hero } from "./ui/hero/Hero";
 
 interface HomePageProps {
   searchParams: Promise<{
@@ -13,15 +14,18 @@ interface HomePageProps {
 
 export default function Home({ searchParams }: HomePageProps) {
   return (
-    <main className={styles.main}>
-      <header className={styles.header}>
-        <h1>Gran Plan</h1>
-        <p>Descubre, apúntate y disfruta.</p>
-      </header>
-
-      <Suspense fallback={<p>Cargando actividades...</p>}>
-        <EventList searchParams={searchParams} />
-      </Suspense>
+    <main>
+      <Hero />
+      <section
+        id="agenda"
+        className="container"
+        style={{ paddingBlock: "4rem" }}
+      >
+        <AgendaHeader />
+        <Suspense fallback={<p>Cargando actividades...</p>}>
+          <EventList searchParams={searchParams} />
+        </Suspense>
+      </section>
     </main>
   );
 }

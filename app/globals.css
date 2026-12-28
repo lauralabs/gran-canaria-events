@@ -1,8 +1,82 @@
-* {
+:root {
+  /* === Paleta Gran Plan === */
+  --color-bg: #f6f1e9; /* Crema cálido de fondo */
+  --color-surface: #fffdf9; /* Superficie de tarjetas */
+  --color-navy: #1e3545; /* Azul oscuro profundo (títulos, hero, footer) */
+  --color-navy-soft: #2c4b61; /* Azul medio para hover/bordes */
+  --color-gold: #e5b95c; /* Dorado suave (botones CTA, acentos) */
+  --color-gold-hover: #d8a84e;
+  --color-gold-soft: #f7ecd2; /* Fondo suave de badges destacados */
+  --color-terracotta: #8c4a32; /* Guiño cálido a la piedra del Nublo */
+
+  /* Texto */
+  --color-text: #1b2832; /* Texto principal */
+  --color-text-muted: #5c676f; /* Metadatos: fecha, hora, lugar */
+  --color-text-on-navy: #f6f1e9; /* Texto claro sobre azul oscuro */
+
+  /* Bordes y sombras */
+  --color-border: rgba(15, 32, 43, 0.14);
+  --shadow-card: 0 8px 28px rgba(15, 32, 43, 0.06);
+  --shadow-card-hover: 0 14px 34px rgba(15, 32, 43, 0.12);
+
+  /* === Tipografía === */
+  --font-display: var(--font-serif), Georgia, serif;
+  --font-body: var(--font-sans), system-ui, -apple-system, sans-serif;
+
+  /* === Radios (Ventana del Nublo + cápsulas) === */
+  --radius-pill: 9999px;
+  --radius-card: 24px;
+  --radius-arch: 160px 160px 24px 24px;
+  --radius-sm: 12px;
+
+  /* === Espaciado y layout === */
+  --container-max: 1160px;
+}
+
+/* Reset básico */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--color-navy);
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
 }

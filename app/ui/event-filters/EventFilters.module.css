@@ -1,51 +1,64 @@
 .filterBar {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
-  margin-bottom: 1.75rem;
-  padding: 0.85rem 1.25rem;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  gap: 0.75rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 32px;
+  padding: 1rem 1.5rem;
+  margin: 0 auto 2.5rem;
+  max-width: 780px;
 }
 
 .group {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 0.5rem;
 }
 
 .groupLabel {
-  font-size: 0.85rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  color: #475569;
-  margin-right: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-right: 0.2rem;
 }
 
 .chip {
-  display: inline-block;
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-navy);
   font-size: 0.85rem;
   font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .chip:hover {
-  background: #f1f5f9;
+  border-color: var(--color-gold);
+  background-color: var(--color-gold-soft);
 }
 
 .activeChip {
-  background: #0f62fe;
-  border-color: #0f62fe;
-  color: #ffffff;
+  background-color: var(--color-gold-soft);
+  border-color: var(--color-gold);
+  color: var(--color-navy);
+  font-weight: 600;
 }
 
 .activeChip:hover {
-  background: #0353e9;
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-navy);
 }
