@@ -8,11 +8,11 @@ vi.mock("../src/events/repositories/even.repository", () => ({
 import {
   findEventById,
   findEventsInRange,
-} from "../src/events/repositories/even.repository";
+} from "../../../src/events/repositories/even.repository";
 import {
   getEventById,
   getEventsByCalendarRange,
-} from "../src/events/services/event.service";
+} from "../../../src/events/services/event.service";
 
 describe("event.service", () => {
   beforeEach(() => {

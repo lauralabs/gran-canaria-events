@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { TheEventsCalendarExtractor } from "../src/ingestion/extractors/the-events-calendar/extractor";
+import { TheEventsCalendarExtractor } from "../../../src/ingestion/extractors/the-events-calendar/extractor";
 
 function createApiPage(overrides: Record<string, unknown> = {}) {
   return {

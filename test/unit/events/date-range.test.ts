@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveCalendarRange } from "../src/events/date-range";
+import { resolveCalendarRange } from "../../../src/events/date-range";
 
 describe("resolveCalendarRange", () => {
   it("resolves Monday-to-Monday week range and navigation dates", () => {

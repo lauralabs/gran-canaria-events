@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { TheEventsCalendarEvent } from "../src/ingestion/extractors/the-events-calendar/types";
-import { normalizeTheEventsCalendarEvent } from "../src/ingestion/normalizers/theEventsCalendar.normalizer";
+import type { TheEventsCalendarEvent } from "../../../src/ingestion/extractors/the-events-calendar/types";
+import { normalizeTheEventsCalendarEvent } from "../../../src/ingestion/normalizers/theEventsCalendar.normalizer";
 
 function createBaseEvent(
   overrides: Partial<TheEventsCalendarEvent> = {},
