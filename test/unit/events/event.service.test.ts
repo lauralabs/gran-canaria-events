@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("../src/events/repositories/even.repository", () => ({
+vi.mock("../../../src/events/repositories/even.repository", () => ({
   findEventById: vi.fn(),
   findEventsInRange: vi.fn(),
 }));
