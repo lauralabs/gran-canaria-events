@@ -6,6 +6,7 @@ import {
 } from "../repositories/even.repository";
 
 import { resolveCalendarRange } from "../date-range";
+import { findLatestSuccessfulSyncAt } from "../repositories/even.repository";
 
 export function parseEventFilters(
   rawPrice?: string,
@@ -74,4 +75,8 @@ export async function getEventsByCalendarRange(
     filters,
     events: sortedEvents,
   };
+}
+
+export async function getLastSuccessfulSyncAt(): Promise<Date | null> {
+  return findLatestSuccessfulSyncAt();
 }
