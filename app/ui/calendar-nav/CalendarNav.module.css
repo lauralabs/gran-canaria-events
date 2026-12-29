@@ -99,7 +99,7 @@
   color: var(--color-text-on-navy);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1023px) {
   .navBar {
     border-radius: var(--radius-card);
     justify-content: center;
