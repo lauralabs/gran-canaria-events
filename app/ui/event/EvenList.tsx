@@ -4,6 +4,7 @@ import { CalendarNav } from "../calendar-nav/CalendarNav";
 import { EventCard } from "./EventCard";
 import { EventFilters } from "../event-filters/EventFilters";
 import styles from "./EventList.module.css";
+import Link from "next/link";
 
 interface EventListProps {
   searchParams: Promise<{
@@ -24,17 +25,20 @@ export async function EventList({ searchParams }: EventListProps) {
     registration,
   );
 
-  if (events.length === 0) {
-    return <p>No hay actividades disponibles próximamente.</p>;
-  }
-
   return (
     <section>
       <CalendarNav range={range} filters={filters} />
       <EventFilters range={range} filters={filters} />
 
       {events.length === 0 ? (
-        <p>No hay actividades disponibles para este periodo.</p>
+        <div className={styles.empty} role="status" aria-live="polite">
+          <p className={styles.emptyText}>
+            No hay eventos para los filtros seleccionados.
+          </p>
+          <Link href="/" className={styles.resetLink} scroll={false}>
+            Ver todos los eventos
+          </Link>
+        </div>
       ) : (
         <ul className={styles.grid}>
           {events.map((event) => (
