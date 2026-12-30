@@ -48,6 +48,11 @@ export const metadata: Metadata = {
       "Asómate a lo que pasa en la isla. Música, arte, tradición y actividades en Gran Canaria.",
     images: ["/og-image.jpg"],
   },
+
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function RootLayout({
