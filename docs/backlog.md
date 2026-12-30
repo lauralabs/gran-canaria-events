@@ -71,16 +71,16 @@
 - [x] Implement event detail pages.
 - [x] Implement price filtering.
 - [x] Display official and registration links.
-- [ ] Display the last successful update.
-- [ ] Configure automated ingestion.
-- [ ] Configure continuous integration.
-- [ ] Implement responsive design.
-- [ ] Review accessibility.
-- [ ] Optimize performance.
-- [ ] Configure SEO.
-- [ ] Complete functional and integration tests.
-- [ ] Verify MVP acceptance criteria.
-- [ ] Deploy the application.
+- [x] Display the last successful update.
+- [x] Configure automated ingestion.
+- [x] Configure continuous integration.
+- [x] Implement responsive design.
+- [x] Review accessibility.
+- [x] Optimize performance.
+- [x] Configure SEO.
+- [x] Complete functional and integration tests.
+- [x] Verify MVP acceptance criteria.
+- [x] Deploy the application.
 
 ## Post-MVP Backlog
 
