@@ -34,7 +34,8 @@ export const metadata: Metadata = {
       "Asómate a lo que pasa en la isla. Música, arte, tradición y actividades en Gran Canaria.",
     images: [
       {
-        url: "/hero-nublo.webp",
+        url: "/og-image.jpg",
+        width: 1200,
         height: 630,
         alt: "Gran Plan — Agenda cultural y de ocio de Gran Canaria",
       },
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     title: "Gran Plan — Agenda de eventos de Gran Canaria",
     description:
       "Asómate a lo que pasa en la isla. Música, arte, tradición y actividades en Gran Canaria.",
-    images: ["/hero-nublo.webp"],
+    images: ["/og-image.jpg"],
   },
 };
 
